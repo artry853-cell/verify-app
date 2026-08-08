@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تأیید امنیتی</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --bg: #0b1220;
+    --bg2: #101a2e;
+    --card: #131e33;
+    --accent: #35e0c9;
+    --accent-dim: rgba(53,224,201,0.14);
+    --text: #eaf2ff;
+    --text-dim: #7b8aa8;
+    --danger: #ff5c6c;
+    --key: #16233d;
+    --key-active: #1c2e4d;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    background: radial-gradient(120% 100% at 50% -10%, var(--bg2) 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Vazirmatn", sans-serif;
+    overflow-x:hidden;
+  }
+  .wrap{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding: 28px 20px 24px;
+  }
+  .shield{
+    width:64px; height:64px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+    filter: drop-shadow(0 0 18px var(--accent-dim));
+    animation: pop .5s cubic-bezier(.2,.9,.3,1.3);
+  }
+  @keyframes pop{ from{ transform: scale(.6); opacity:0;} to{ transform: scale(1); opacity:1;} }
+  h1{
+    font-size:19px; font-weight:700; margin:0 0 6px;
+    letter-spacing:.2px;
+  }
+  p.sub{
+    font-size:13.5px; color: var(--text-dim); margin:0 0 22px;
+    text-align:center; line-height:1.7; max-width:300px;
+  }
+  .code-label{
+    font-size:12px; color: var(--text-dim); margin-bottom:8px;
+    letter-spacing:.5px;
+  }
+  .code-display{
+    display:flex; gap:8px; margin-bottom:22px;
+    direction:ltr;
+  }
+  .code-display span{
+    font-family: "SF Mono", "Courier New", monospace;
+    font-size:26px; font-weight:700;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(53,224,201,0.35);
+    border-radius:10px;
+    width:38px; height:50px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .dots{
+    display:flex; gap:12px; margin-bottom:26px; direction:ltr;
+  }
+  .dot{
+    width:14px; height:14px; border-radius:50%;
+    border:2px solid var(--text-dim);
+    transition: all .15s ease;
+  }
+  .dot.filled{
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-dim);
+  }
+  .dot.err{
+    background: var(--danger);
+    border-color: var(--danger);
+  }
+  .keypad{
+    display:grid;
+    grid-template-columns: repeat(3, 68px);
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .key{
+    width:68px; height:68px;
+    border-radius:18px;
+    background: var(--key);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: var(--text);
+    font-size:22px; font-weight:600;
+    display:flex; align-items:center; justify-content:center;
+    user-select:none;
+    transition: transform .08s ease, background .15s ease;
+  }
+  .key:active{ transform: scale(.92); background: var(--key-active); }
+  .key.ghost{ background:transparent; border:none; }
+  .key.back svg{ width:22px; height:22px; }
+  .msg{
+    min-height:18px;
+    font-size:13px;
+    margin-bottom:10px;
+    color: var(--danger);
+    opacity:0;
+    transition: opacity .2s ease;
+  }
+  .msg.show{ opacity:1; }
+  .confirm-btn{
+    width:100%; max-width:280px;
+    padding:15px;
+    border:none; border-radius:14px;
+    background: linear-gradient(135deg, var(--accent), #21b6a3);
+    color:#04241f;
+    font-size:15.5px; font-weight:700;
+    cursor:pointer;
+    opacity:.4;
+    pointer-events:none;
+    transition: opacity .2s ease, transform .1s ease;
+  }
+  .confirm-btn.active{ opacity:1; pointer-events:auto; }
+  .confirm-btn:active.active{ transform: scale(.98); }
+  .footnote{
+    margin-top:18px;
+    font-size:11px;
+    color: var(--text-dim);
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="shield">
+    <svg viewBox="0 0 24 24" width="56" height="56" fill="none">
+      <path d="M12 2L4 5v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5l-8-3z" fill="none" stroke="#35e0c9" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8.5 12.2l2.4 2.4 4.6-4.8" stroke="#35e0c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <h1>تأیید امنیتی</h1>
+  <p class="sub">برای اینکه مطمئن شیم ربات نیستی، عدد زیر رو با کیبورد وارد کن و روی تأیید بزن 🛡</p>
+
+  <div class="code-label">کد شما</div>
+  <div class="code-display" id="codeDisplay"></div>
+
+  <div class="dots" id="dots"></div>
+  <div class="msg" id="msg">کد اشتباهه، دوباره امتحان کن</div>
+
+  <div class="keypad" id="keypad"></div>
+
+  <button class="confirm-btn" id="confirmBtn">تأیید</button>
+  <div class="footnote">این صفحه فقط برای تشخیص ربات از انسانه</div>
+</div>
+
+<script>
+  const tg = window.Telegram ? window.Telegram.WebApp : null;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  // کد از طریق پارامتر URL میاد: verify.html?code=279468
+  const params = new URLSearchParams(window.location.search);
+  let targetCode = (params.get('code') || '').replace(/\D/g,'');
+  if (!targetCode || targetCode.length !== 6) {
+    // fallback فقط برای پیش‌نمایش، تو کاربرد واقعی همیشه از بات مقدار میاد
+    targetCode = Math.floor(100000 + Math.random()*900000).toString();
+  }
+
+  const codeDisplay = document.getElementById('codeDisplay');
+  targetCode.split('').forEach(d => {
+    const s = document.createElement('span');
+    s.textContent = d;
+    codeDisplay.appendChild(s);
+  });
+
+  const dotsEl = document.getElementById('dots');
+  const dots = [];
+  for (let i=0;i<6;i++){
+    const d = document.createElement('div');
+    d.className = 'dot';
+    dotsEl.appendChild(d);
+    dots.push(d);
+  }
+
+  let entered = '';
+  const confirmBtn = document.getElementById('confirmBtn');
+  const msgEl = document.getElementById('msg');
+
+  function renderDots(){
+    dots.forEach((d,i)=>{
+      d.classList.toggle('filled', i < entered.length);
+      d.classList.remove('err');
+    });
+    confirmBtn.classList.toggle('active', entered.length === 6);
+  }
+
+  function haptic(style){
+    if (tg && tg.HapticFeedback) {
+      if (style === 'error') tg.HapticFeedback.notificationOccurred('error');
+      else if (style === 'success') tg.HapticFeedback.notificationOccurred('success');
+      else tg.HapticFeedback.impactOccurred('light');
+    }
+  }
+
+  const keypad = document.getElementById('keypad');
+  const keys = ['1','2','3','4','5','6','7','8','9','','0','back'];
+  keys.forEach(k=>{
+    const btn = document.createElement('div');
+    if (k === '') { btn.className = 'key ghost'; }
+    else if (k === 'back') {
+      btn.className = 'key back';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#eaf2ff" stroke-width="1.8"><path d="M9 6L4 12l5 6h11a1 1 0 001-1V7a1 1 0 00-1-1H9z" stroke-linejoin="round"/><path d="M14 10l4 4m0-4l-4 4" stroke-linecap="round"/></svg>';
+      btn.addEventListener('click', ()=>{
+        entered = entered.slice(0,-1);
+        renderDots();
+        haptic();
+      });
+    } else {
+      btn.className = 'key';
+      btn.textContent = k;
+      btn.addEventListener('click', ()=>{
+        if (entered.length < 6) {
+          entered += k;
+          renderDots();
+          haptic();
+        }
+      });
+    }
+    keypad.appendChild(btn);
+  });
+
+  confirmBtn.addEventListener('click', ()=>{
+    if (entered.length !== 6) return;
+    if (entered === targetCode) {
+      haptic('success');
+      msgEl.classList.remove('show');
+      const payload = JSON.stringify({ status: 'ok', code: entered });
+      if (tg) {
+        tg.sendData(payload);
+        setTimeout(()=> tg.close(), 150);
+      }
+    } else {
+      haptic('error');
+      msgEl.classList.add('show');
+      dots.forEach(d=>d.classList.add('err'));
+      setTimeout(()=>{
+        entered = '';
+        renderDots();
+      }, 450);
+    }
+  });
+
+  renderDots();
+</script>
+</body>
+</html>
